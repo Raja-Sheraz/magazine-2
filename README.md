@@ -23,3 +23,14 @@ one column on phones (media query at 719px).
   Never move or overwrite `r3/` (welcome email) or `r4/` (Issue 01).
 - beehiiv post spacing must be Margin 0 / Padding 0, or the email shows narrow on phones.
 - Test-send to the TEST segment first: Gmail web, Gmail Android, iPhone Mail.
+
+## Issue 02 build (18 Dec 2026)
+
+- Design: Figma file 9RFX5FjrH7VXADV9Jt3TPH, frame 1903:720, exported at 3x.
+- `tools/slice.py` cuts the 3x export into `img/` (run it next to the 3x PNG named `full3x.png`).
+- `tools/build.py` writes `index.html` from those slices; then run `make-snippet.py`.
+- Cards: photo and text panel are two blocks side by side on desktop (700px) and stack on phones,
+  photo first. This works even when the email app drops the `<style>` block.
+- Long paragraphs (intro, YouTube card, Never miss, Discover, footer) are live text so they stay
+  readable on phones; headings and card panels are images (56th Street font).
+- Still to confirm: the YouTube video link (currently the channel's Videos page) and the reels link.
