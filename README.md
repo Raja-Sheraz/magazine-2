@@ -33,4 +33,4 @@ one column on phones (media query at 719px).
   photo first. This works even when the email app drops the `<style>` block.
 - Long paragraphs (intro, YouTube card, Never miss, Discover, footer) are live text so they stay
   readable on phones; headings and card panels are images (56th Street font).
-- Still to confirm: the YouTube video link (currently the channel's Videos page) and the reels link.
+- YouTube card links to the channel Videos page, reels link to the Shorts page (confirmed 18 Dec).
