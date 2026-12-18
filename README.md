@@ -37,11 +37,11 @@ one column on phones (media query at 719px).
 
 ## Dark mode (18 Dec 2026)
 
-Gmail apps (Android / iPhone) recolour backgrounds and text in dark mode, but never images.
-So in this build every colour lives in an image:
-- section backgrounds are tiny colour images (`bg-*.png`, set as `background` + `background-image`),
-- box corners and borders are images (`fi-*`, `fn-*`, `fy-*`, `div-v`, `line-*`),
-- all text is an image (`x-*.png`, rendered with the real fonts) with the full text in `alt`.
-Result: the email looks the same in light and dark mode. beehiiv's own footer is outside this
-and follows the reader's theme.
-Rebuild: `tools/slice.py` -> `node tools/render.js` (spec from `tools/build3.py ... spec`) -> `tools/build3.py` -> `make-snippet.py`.
+Gmail apps and Apple Mail can turn an email dark; they recolour backgrounds and live text but
+never images. So:
+- headings, logo, barcode, stamp/map and social icons are transparent PNGs (headings and logo have
+  a thin white outline) - no white boxes in dark mode, same look in light mode;
+- photos with baked rounded corners get `border-radius` so their white corner pixels are clipped;
+- paragraphs stay live text (apps make them light in dark mode).
+An "everything in images + locked backgrounds" version was tried and dropped: Apple Mail compose
+removed the background images and it looked worse. See `tools/dark-mode-images.sh`.
