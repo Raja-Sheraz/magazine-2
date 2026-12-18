@@ -1,0 +1,25 @@
+# The Trvler.co Magazine — Issue 02
+
+Email template for the beehiiv newsletter. Same build as Issue 01
+([Email-template](https://github.com/Raja-Sheraz/Email-template)): table layout, inline styles,
+headings as images (the 56th Street font does not load in email apps), 700px on desktop and
+one column on phones (media query at 719px).
+
+**Preview:** https://raja-sheraz.github.io/magazine-2/
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | Browser preview. Images load from `img/`. |
+| `beehiiv-snippet.html` | Paste into beehiiv (HTML Snippet block). Images load from `console.trvler.co/email/welcome/r5/`. |
+| `make-snippet.py` | Rebuilds `beehiiv-snippet.html` from `index.html` (`python3 make-snippet.py`). |
+| `img/` | Artwork. The same files go to the backend folder `public/email/welcome/r5/`. |
+
+## Notes
+
+- Never edit the snippet by hand. Edit `index.html`, then run `make-snippet.py`.
+- `r5/` images must be live (backend PR + deploy) before the snippet is pasted in beehiiv.
+  Never move or overwrite `r3/` (welcome email) or `r4/` (Issue 01).
+- beehiiv post spacing must be Margin 0 / Padding 0, or the email shows narrow on phones.
+- Test-send to the TEST segment first: Gmail web, Gmail Android, iPhone Mail.
