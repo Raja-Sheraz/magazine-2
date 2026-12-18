@@ -59,7 +59,7 @@ P=[]
 P.append(row(f'''            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
               <tr><td align="left" style="padding:10px 0 9px 7px;font-size:0;line-height:0;">{link(HOME,img('a-logo.png',72,'TRVLER.CO',72,'margin:0;'),'TRVLER.CO')}</td></tr>
             </table>'''))
-P.append(row(centered('b-hero-v2.jpg',670,'The Trvler.co Magazine. Edition No. 02, Sunday, 20 Dec 2026, Winter Holiday Issue. Ths the season to be somewhere else.',HOME)))
+P.append(row(centered('b-hero-v3.jpg',670,'The Trvler.co Magazine. Edition No. 02, Sunday, 20 Dec 2026, Winter Holiday Issue. This the season to be somewhere else.',HOME)))
 intro_text="From Toronto to Texas to Dubai, you&rsquo;ve read, shared and packed your bags with us. Happy holidays, safe flights and a very good new year from all of us at TRVLER.co."
 P.append(row(f'''            <table role="presentation" width="670" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#FAFAFA" style="width:100%;max-width:670px;border-collapse:separate;border:2px solid #D7D7D7;border-radius:18px;background:#FAFAFA;">
               <tr>
