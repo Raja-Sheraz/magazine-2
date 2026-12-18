@@ -18,7 +18,7 @@ def flat(name, src, outw):
     return out
 f=670/1224
 crop('a-logo',40,14,160,64,216,'png')
-crop('b-hero',28,80,1252,625,1340)
+# hero v2 (18 Dec): designer's new Hero Section export (3x), scaled to 1340, see README
 crop('c-intro-head',160,720,810,868,int(650*f*3),'jpg')
 crop('c-intro-stamp',840,669,1252,1019,int(412*f*3)+1)
 crop('c-intro-barcode',59,715,115,990,int(56*f*3),'png')
