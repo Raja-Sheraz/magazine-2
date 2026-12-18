@@ -34,3 +34,14 @@ one column on phones (media query at 719px).
 - Long paragraphs (intro, YouTube card, Never miss, Discover, footer) are live text so they stay
   readable on phones; headings and card panels are images (56th Street font).
 - YouTube card links to the channel Videos page, reels link to the Shorts page (confirmed 18 Dec).
+
+## Dark mode (18 Dec 2026)
+
+Gmail apps (Android / iPhone) recolour backgrounds and text in dark mode, but never images.
+So in this build every colour lives in an image:
+- section backgrounds are tiny colour images (`bg-*.png`, set as `background` + `background-image`),
+- box corners and borders are images (`fi-*`, `fn-*`, `fy-*`, `div-v`, `line-*`),
+- all text is an image (`x-*.png`, rendered with the real fonts) with the full text in `alt`.
+Result: the email looks the same in light and dark mode. beehiiv's own footer is outside this
+and follows the reader's theme.
+Rebuild: `tools/slice.py` -> `node tools/render.js` (spec from `tools/build3.py ... spec`) -> `tools/build3.py` -> `make-snippet.py`.
