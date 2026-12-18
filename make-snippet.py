@@ -9,5 +9,8 @@ style = re.search(r"<style>.*?</style>", s, re.S).group(0)
 body = re.search(r"<body[^>]*>(.*)</body>", s, re.S).group(1).strip("\n")
 out = style + "\n" + body + "\n"
 out = out.replace('src="img/', 'src="' + BASE)
+out = out.replace('background="img/', 'background="' + BASE)
+out = out.replace("url('img/", "url('" + BASE)
+assert "img/" not in out.replace(BASE, ""), "a local img/ path is left in the snippet"
 (here / "beehiiv-snippet.html").write_text(out)
 print("beehiiv-snippet.html written,", len(out.encode()), "bytes")

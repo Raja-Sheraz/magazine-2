@@ -89,7 +89,14 @@ for n in (1,2,3,4):
     P.append(row(centered(s,w,a),'15px 0 0' if n==1 else '22px 0 0'))
     left = n in (2,4)
     P.append(row(card(n,left,338 if left else 335,332 if left else 335,alts[n]),'22px 0 0' if n==1 else '20px 0 0'))
-P.append(row(centered('e-reels.jpg',670,'60 seconds of wanderlust. Short on time? Our reels are travel in bite-size pieces. Watch our reels.',REELS),'41px 0 0'))
+P.append(row(f'''            <table role="presentation" width="670" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#0F0D08" style="width:100%;max-width:670px;border-collapse:collapse;background:#0F0D08;">
+              <tr><td style="font-size:0;line-height:0;background:#FFFFFF;">{link(REELS,img('e-reels-top.jpg',670,'60 seconds of wanderlust'),'Watch our reels')}</td></tr>
+              <tr><td align="center" bgcolor="#0F0D08" background="img/e-reels-mid.jpg" style="padding:4px 22px 6px;background-color:#0F0D08;background-image:url('img/e-reels-mid.jpg');background-size:100% 100%;background-position:center;">
+                <p style="margin:0 auto;max-width:540px;font-family:{SANS};font-size:14px;line-height:21px;color:#FFFFFF;text-align:center;">Short on time? Our reels are travel in bite-size pieces: the fix for a missed connection, the street snack worth the queue, the view that justifies the 5 a.m. alarm. Watch one with your coffee. We can&rsquo;t promise you&rsquo;ll stop at one.</p>
+                <p style="margin:12px 0 0;font-family:'Barlow Condensed',Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;font-weight:700;letter-spacing:1px;text-align:center;">{link(REELS,'<span style="color:#FF2E93;text-decoration:underline;">WATCH OUR REELS &rarr;</span>')}</p>
+              </td></tr>
+              <tr><td style="font-size:0;line-height:0;background:#FFFFFF;">{link(REELS,img('e-reels-bot.jpg',670,''),'Watch our reels')}</td></tr>
+            </table>''','41px 0 0'))
 P.append(row(f'''            <table role="presentation" width="670" cellpadding="0" cellspacing="0" border="0" align="center" style="width:100%;max-width:670px;border-collapse:collapse;">
               <tr><td align="center" style="padding:0 0 9px;border-bottom:1px solid #E5E7EB;font-size:0;line-height:0;">{img('f-yt-head.jpg',180,'Watch on YouTube')}</td></tr>
             </table>''','26px 0 0'))
