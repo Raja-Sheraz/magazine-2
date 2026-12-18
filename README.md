@@ -42,6 +42,9 @@ never images. So:
 - headings, logo, barcode, stamp/map and social icons are transparent PNGs (headings and logo have
   a thin white outline) - no white boxes in dark mode, same look in light mode;
 - photos with baked rounded corners get `border-radius` so their white corner pixels are clipped;
-- paragraphs stay live text (apps make them light in dark mode).
+- paragraphs on light backgrounds stay live text (apps make them light in dark mode);
+- the two dark blocks (60 Seconds, Discover) are images, so a full-invert app (Gmail iPhone) cannot turn
+  them light. Their paragraph comes in two images: a phone one (shown by default, big text) and a desktop
+  one (swapped in by `@media (min-width:720px)`). If `<style>` is stripped, the phone one shows everywhere.
 An "everything in images + locked backgrounds" version was tried and dropped: Apple Mail compose
 removed the background images and it looked worse. See `tools/dark-mode-images.sh`.
