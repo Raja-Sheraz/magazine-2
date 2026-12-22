@@ -11,11 +11,11 @@ for i in {1..17}; do
   n=$(printf %02d $i); nm=${names[$i]}
   y0=${ys[$i]}; y1=${ys[$((i+1))]}
   ff -i $DS -vf "crop=3840:$(( (y1-y0)*3 )):0:$((y0*3))" $O.tmp/d.png
-  if (( ${deco[(Ie)$nm]} )); then $PY -I $H/deco.py $O.tmp/d.png $O.tmp/d.png ${DF:-1.5}; fi
+  if (( ${deco[(Ie)$nm]} )); then $PY -I $H/deco.py $O.tmp/d.png $O.tmp/d.png ${DF:-1.5} 36; fi
   ff -i $O.tmp/d.png -vf "scale=1800:-2:flags=lanczos,format=yuvj444p" -q:v 5 $O/dx$n-$nm.jpg
   y0=${ms[$i]}; y1=${ms[$((i+1))]}
   ff -i $MS -vf "crop=1200:$((y1-y0)):0:$y0" $O.tmp/m.png
-  if (( ${deco[(Ie)$nm]} )); then $PY -I $H/deco.py $O.tmp/m.png $O.tmp/m.png ${MF:-1.3}; fi
+  if (( ${deco[(Ie)$nm]} )); then $PY -I $H/deco.py $O.tmp/m.png $O.tmp/m.png ${MF:-1.3} 24; fi
   ff -i $O.tmp/m.png -vf "scale=1000:-2:flags=lanczos,format=yuvj444p" -q:v 5 $O/mb$n-$nm.jpg
 done
 xs=(0 438 539 640 740 842 1280); iy=${ys[18]}; iy1=${ys[19]}

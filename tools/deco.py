@@ -30,4 +30,20 @@ im.paste(bg,(l,t,r,b))
 cx=(l+r)//2; nt=b-nh
 if nt<0: print("shift down",-nt); nt=0
 im.paste(big,(cx-nw//2,nt))
+# add breathing room above the decoration: restore the space it grew into + extra
+import numpy as _np
+k=(nh-(b-t))+round(float(sys.argv[4]) if len(sys.argv)>4 else 0)
+if k>0 and nt>0:
+    A=_np.asarray(im).astype(int); best=None
+    for r in range(nt-2, max(0,nt-400), -1):
+        e=int(W*0.04); clean=True
+        for rr in range(max(0,r-15),min(nt,r+16)):
+            row=A[rr]; med=_np.median(row,axis=0); inkx=_np.where(_np.abs(row-med).max(axis=1)>6)[0]
+            if not all((x<e or x>=W-e) for x in inkx): clean=False; break
+        same=(_np.abs(A[r]-A[r+1]).max(axis=1)>6).sum()==0
+        if clean and same: best=(r,0); break
+    if best is None: print('no clean row, skip insert'); 
+    else:
+        r=best[0]; print('insert',k,'rows at',r+1)
+        A=_np.concatenate([A[:r+1],_np.repeat(A[r:r+1],k,axis=0),A[r+1:]]).astype(_np.uint8); im=Image.fromarray(A)
 im.save(out); print(src,'deco',(t,b,l,r),'->',nh,'top',nt)
